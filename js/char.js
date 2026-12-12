@@ -109,6 +109,16 @@ function getCurrentCharacter() {
 function toggleCustomizeMode() {
     const container = document.getElementById("container");
     if (container.classList.contains("customize-mode")) {
+        try {
+            // Update permalink to reflect customizations
+            updatePermalink();
+        }
+        catch {
+            // If permalink update fails we don't toggle customize mode
+            alert("Please ensure the name, species, and distinctions contain only English letters, numbers, and common symbols. Emojis and letters from other languages are not supported.")
+            return
+        }
+
         // Currently in customize mode; turn it off
         container.classList.remove("customize-mode");
         document.getElementById("btn-customize").innerText = "Customize Character";
@@ -123,8 +133,6 @@ function toggleCustomizeMode() {
                 traitDie.disabled = true;
             }
         }
-        // Update permalink to reflect customizations
-        updatePermalink();
     } else {
         // Currently not in customize mode; turn it on
         container.classList.add("customize-mode");
@@ -276,7 +284,7 @@ function addPlotPoint() {
     plotPoint.type = "image";
     plotPoint.src = "img/PP.svg";
     plotPointContainer.appendChild(plotPoint);
-    plotPointContainer.onclick = function () {
+    plotPointContainer.onclick = function() {
         plotPoints.removeChild(plotPointContainer);
     }
 }
@@ -344,7 +352,7 @@ function decodeCharacter(code) {
     // if so, return that character
     for (const character of CHARACTERS) {
         if (code.toLowerCase() === character.name.toLowerCase()
-                || code.toLowerCase() === character.species.toLowerCase()) {
+            || code.toLowerCase() === character.species.toLowerCase()) {
             return character;
         }
     }
